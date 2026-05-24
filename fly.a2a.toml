@@ -1,0 +1,48 @@
+# vigil/fly.a2a.toml — Vigil A2A orchestrator (Path B) deployment on Fly.io
+#
+# HARD RULE — see docs/VIGIL_ORCH_MASTER.md §4: worker count = 1 enforced via
+# Dockerfile CMD; CI greps Dockerfile.* for `--workers", "1"`.
+#
+# Free-tier sized: auto_stop_machines="stop" + min_machines_running=0 so the
+# VM cold-starts on first agent-card fetch and idles to zero. The agent card
+# endpoint is unauthenticated and small, so the cold-start is bounded.
+#
+# Secrets are injected via `fly secrets set` (see vigil/JUDGING.md §Deploy):
+#   VIGIL_A2A_API_KEY         — X-API-Key required on every non-public route
+#   VIGIL_A2A_BASE_URL        — public https URL (defaults to vigil-a2a.fly.dev)
+#   VIGIL_SIGNING_KEY_PRIVATE — ed25519 private key (shared with MCP)
+# Never commit those values.
+
+app = "vigil-a2a"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile.a2a"
+
+[env]
+  PORT = "8081"
+  MCP_ALLOWED_HOSTS = "vigil-a2a.fly.dev,localhost"
+  VIGIL_A2A_BASE_URL = "https://vigil-a2a.fly.dev"
+  LOG_LEVEL = "INFO"
+
+[http_service]
+  internal_port = 8081
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "10s"
+    method = "GET"
+    timeout = "2s"
+    path = "/healthz"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"
+  cpus = 1
+
+[deploy]
+  strategy = "rolling"

@@ -1,0 +1,46 @@
+# vigil/fly.toml — Vigil MCP server (Path A) deployment on Fly.io
+#
+# HARD RULE — see docs/VIGIL_ORCH_MASTER.md §4: worker count = 1 enforced via
+# Dockerfile CMD; CI greps Dockerfile.* for `--workers", "1"`.
+#
+# Free-tier sized: auto_stop_machines="stop" + min_machines_running=0 so the
+# VM cold-starts on first request and idles to zero. First-request latency on
+# Vigil (FastMCP boot + capability patch) is ~3-5s — acceptable for judge replay.
+#
+# Secrets are injected via `fly secrets set` (see vigil/JUDGING.md §Deploy):
+#   VIGIL_SIGNING_KEY_PRIVATE — ed25519 private key for DetectedIssue signing
+#   VIGIL_FHIR_URL            — workspace FHIR server (when wired)
+# Never commit those values.
+
+app = "vigil-mcp-ag707"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile.mcp"
+
+[env]
+  PORT = "8080"
+  MCP_ALLOWED_HOSTS = "vigil-mcp-ag707.fly.dev,localhost"
+  LOG_LEVEL = "INFO"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "10s"
+    method = "GET"
+    timeout = "2s"
+    path = "/healthz"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"
+  cpus = 1
+
+[deploy]
+  strategy = "rolling"

@@ -1,0 +1,26 @@
+# vigil/Dockerfile.mcp — Vigil MCP server image (Path A)
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# System deps (Z3, JAX, presidio compile native pieces on install).
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential gcc git curl && rm -rf /var/lib/apt/lists/*
+
+# Install from monorepo root pyproject so shared+vigil deps resolve once.
+COPY pyproject.toml /app/
+COPY shared/ /app/shared/
+COPY vigil/ /app/vigil/
+
+RUN pip install --no-cache-dir -e .
+
+EXPOSE 8080
+
+# Liveness — matches vigil/vigil_mcp/main.py:/healthz JSON contract.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD curl -fsS http://127.0.0.1:8080/healthz || exit 1
+
+# HARD RULE — see docs/VIGIL_ORCH_MASTER.md §4 (session-cache invariant).
+# Multi-worker splits the in-process StreamableHTTPSessionManager → SESSION_EXPIRED.
+# CI greps Dockerfiles for `--workers", "1"` and fails the build otherwise.
+CMD ["uvicorn", "vigil.vigil_mcp.main:app", "--host", "0.0.0.0", "--port", "8080", "--workers", "1"]
