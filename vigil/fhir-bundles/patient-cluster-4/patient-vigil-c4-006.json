@@ -1,0 +1,226 @@
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:f380c6b7-8e65-4e18-a1d7-859869fa6ff9",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "vigil-c4-006",
+        "name": [
+          {
+            "use": "official",
+            "family": "Synthea",
+            "given": [
+              "Ren"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1974-07-07"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:8009bd06-5140-41a0-90d5-ec584c4d0cfa",
+      "resource": {
+        "resourceType": "Condition",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "69896004",
+              "display": "Rheumatoid arthritis"
+            },
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "M06.9",
+              "display": "Rheumatoid arthritis, unspecified"
+            }
+          ],
+          "text": "Rheumatoid arthritis"
+        },
+        "subject": {
+          "reference": "urn:uuid:f380c6b7-8e65-4e18-a1d7-859869fa6ff9"
+        },
+        "onsetDateTime": "2020-05-11",
+        "note": [
+          {
+            "text": "Seropositive rheumatoid arthritis on conventional DMARD therapy."
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Condition"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9e4b4bbb-a58d-483d-a4b6-13602d5b650a",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "6851",
+              "display": "methotrexate"
+            }
+          ],
+          "text": "methotrexate"
+        },
+        "subject": {
+          "reference": "urn:uuid:f380c6b7-8e65-4e18-a1d7-859869fa6ff9"
+        },
+        "authoredOn": "2026-03-11",
+        "dosageInstruction": [
+          {
+            "text": "15 mg PO once weekly with folic acid 5 mg the day after."
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c120fe6e-bf7d-47fc-b62c-5a206f56a036",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "1742-6",
+              "display": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+            }
+          ],
+          "text": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+        },
+        "subject": {
+          "reference": "urn:uuid:f380c6b7-8e65-4e18-a1d7-859869fa6ff9"
+        },
+        "effectiveDateTime": "2025-12-11",
+        "valueQuantity": {
+          "value": 36.0,
+          "unit": "U/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "U/L"
+        },
+        "note": [
+          {
+            "text": "Stable baseline ALT prior to current concern."
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ae0ebc14-32be-4583-b54d-e9ddd5ebceb2",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "1742-6",
+              "display": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+            }
+          ],
+          "text": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+        },
+        "subject": {
+          "reference": "urn:uuid:f380c6b7-8e65-4e18-a1d7-859869fa6ff9"
+        },
+        "effectiveDateTime": "2026-04-28",
+        "valueQuantity": {
+          "value": 161.0,
+          "unit": "U/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "U/L"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "H"
+              }
+            ]
+          }
+        ],
+        "note": [
+          {
+            "text": "ALT elevation prompted repeat LFTs and dose review."
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    }
+  ]
+}

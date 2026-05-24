@@ -1,0 +1,117 @@
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:aad9341c-1ca9-483c-a684-4b41d4aa3d0d",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "vigil-ctrl-015",
+        "name": [
+          {
+            "use": "official",
+            "family": "Synthea",
+            "given": [
+              "Keir"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1993-01-13"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4bb1c557-00aa-4af5-8a2a-7506ae8ea925",
+      "resource": {
+        "resourceType": "Condition",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "195967001",
+              "display": "Asthma"
+            }
+          ],
+          "text": "Asthma"
+        },
+        "subject": {
+          "reference": "urn:uuid:aad9341c-1ca9-483c-a684-4b41d4aa3d0d"
+        },
+        "onsetDateTime": "2016-05-12",
+        "note": [
+          {
+            "text": "Background chronic condition, stable on current therapy."
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Condition"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e701523c-e15e-4bae-a435-fe2dcdbe455b",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "435",
+              "display": "albuterol"
+            }
+          ],
+          "text": "albuterol"
+        },
+        "subject": {
+          "reference": "urn:uuid:aad9341c-1ca9-483c-a684-4b41d4aa3d0d"
+        },
+        "authoredOn": "2016-05-12",
+        "dosageInstruction": [
+          {
+            "text": "100 mcg inhaled PRN."
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    }
+  ]
+}

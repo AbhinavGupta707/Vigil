@@ -1,0 +1,117 @@
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:77433979-507e-42a3-a692-1638168aca11",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "vigil-ctrl-008",
+        "name": [
+          {
+            "use": "official",
+            "family": "Synthea",
+            "given": [
+              "Devon"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1979-03-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:87feaa15-1662-4d1a-bf13-1fce91b641a3",
+      "resource": {
+        "resourceType": "Condition",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "40930008",
+              "display": "Hypothyroidism (disorder)"
+            }
+          ],
+          "text": "Hypothyroidism (disorder)"
+        },
+        "subject": {
+          "reference": "urn:uuid:77433979-507e-42a3-a692-1638168aca11"
+        },
+        "onsetDateTime": "2020-05-11",
+        "note": [
+          {
+            "text": "Background chronic condition, stable on current therapy."
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Condition"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:249bb9a5-0f8e-4fb7-ac50-3c1052cf50b7",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "10582",
+              "display": "levothyroxine"
+            }
+          ],
+          "text": "levothyroxine"
+        },
+        "subject": {
+          "reference": "urn:uuid:77433979-507e-42a3-a692-1638168aca11"
+        },
+        "authoredOn": "2020-05-11",
+        "dosageInstruction": [
+          {
+            "text": "100 mcg PO once daily."
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    }
+  ]
+}

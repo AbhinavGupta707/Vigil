@@ -1,0 +1,414 @@
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:bf4faa4f-0e5e-4a60-b448-3b63cb14afe5",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "vigil-c2-001",
+        "name": [
+          {
+            "use": "official",
+            "family": "Synthea",
+            "given": [
+              "Parker"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1952-04-01"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0d5f6628-6775-4757-91cd-f4430f805e75",
+      "resource": {
+        "resourceType": "Condition",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "38341003",
+              "display": "Hypertensive disorder"
+            },
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "I10",
+              "display": "Essential (primary) hypertension"
+            }
+          ],
+          "text": "Hypertensive disorder"
+        },
+        "subject": {
+          "reference": "urn:uuid:bf4faa4f-0e5e-4a60-b448-3b63cb14afe5"
+        },
+        "onsetDateTime": "2020-05-11",
+        "note": [
+          {
+            "text": "Essential hypertension on ACE-I + thiazide-type loop combo."
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Condition"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:15951952-ddd1-48d1-ad41-bda98ba0d09f",
+      "resource": {
+        "resourceType": "Condition",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "239873007",
+              "display": "Osteoarthritis of knee"
+            },
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "M17.9",
+              "display": "Osteoarthritis of knee, unspecified"
+            }
+          ],
+          "text": "Osteoarthritis of knee"
+        },
+        "subject": {
+          "reference": "urn:uuid:bf4faa4f-0e5e-4a60-b448-3b63cb14afe5"
+        },
+        "onsetDateTime": "2022-05-11",
+        "note": [
+          {
+            "text": "Bilateral knee osteoarthritis; long-term NSAID use for analgesia."
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Condition"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:27999cbb-de80-4c06-bf58-a3d59623f706",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "5640",
+              "display": "ibuprofen"
+            }
+          ],
+          "text": "ibuprofen"
+        },
+        "subject": {
+          "reference": "urn:uuid:bf4faa4f-0e5e-4a60-b448-3b63cb14afe5"
+        },
+        "authoredOn": "2025-11-11",
+        "dosageInstruction": [
+          {
+            "text": "400 mg PO three times daily PRN; long-term use."
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a6e58edd-f0bf-4ce7-8a41-aa5844430f0d",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "29046",
+              "display": "lisinopril"
+            }
+          ],
+          "text": "lisinopril"
+        },
+        "subject": {
+          "reference": "urn:uuid:bf4faa4f-0e5e-4a60-b448-3b63cb14afe5"
+        },
+        "authoredOn": "2025-05-10",
+        "dosageInstruction": [
+          {
+            "text": "20 mg PO once daily for hypertension."
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b223f777-2574-45e3-880c-2ea6c8436e39",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "4603",
+              "display": "furosemide"
+            }
+          ],
+          "text": "furosemide"
+        },
+        "subject": {
+          "reference": "urn:uuid:bf4faa4f-0e5e-4a60-b448-3b63cb14afe5"
+        },
+        "authoredOn": "2026-01-10",
+        "dosageInstruction": [
+          {
+            "text": "40 mg PO once daily for ankle oedema / volume control."
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:75b448bf-f1f0-4b4f-a69b-932f615227f8",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2160-0",
+              "display": "Creatinine [Mass/volume] in Serum or Plasma"
+            }
+          ],
+          "text": "Creatinine [Mass/volume] in Serum or Plasma"
+        },
+        "subject": {
+          "reference": "urn:uuid:bf4faa4f-0e5e-4a60-b448-3b63cb14afe5"
+        },
+        "effectiveDateTime": "2025-11-11",
+        "valueQuantity": {
+          "value": 93.0,
+          "unit": "umol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "umol/L"
+        },
+        "note": [
+          {
+            "text": "Stable baseline renal function approximately 6 months prior."
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3d18bb64-d9b1-43da-b9e2-c5e55aadf2c7",
+      "resource": {
+        "resourceType": "Condition",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "14669001",
+              "display": "Acute renal failure syndrome"
+            },
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "N17.9",
+              "display": "Acute kidney failure, unspecified"
+            }
+          ],
+          "text": "Acute renal failure syndrome"
+        },
+        "subject": {
+          "reference": "urn:uuid:bf4faa4f-0e5e-4a60-b448-3b63cb14afe5"
+        },
+        "onsetDateTime": "2026-05-04",
+        "note": [
+          {
+            "text": "AKI on triple-whammy combination (NSAID + ACE-I + diuretic)."
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Condition"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:023ef43d-a63f-494b-bf7f-4627a29e9db1",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2160-0",
+              "display": "Creatinine [Mass/volume] in Serum or Plasma"
+            }
+          ],
+          "text": "Creatinine [Mass/volume] in Serum or Plasma"
+        },
+        "subject": {
+          "reference": "urn:uuid:bf4faa4f-0e5e-4a60-b448-3b63cb14afe5"
+        },
+        "effectiveDateTime": "2026-05-04",
+        "valueQuantity": {
+          "value": 198.0,
+          "unit": "umol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "umol/L"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "H"
+              }
+            ]
+          }
+        ],
+        "note": [
+          {
+            "text": "Malaise + reduced UO after vomiting illness. Creatinine 198 \u00b5mol/L (baseline 92)."
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    }
+  ]
+}

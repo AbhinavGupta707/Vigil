@@ -1,0 +1,117 @@
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:465d29e4-52c6-4918-b2ad-274ec36792ba",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "vigil-ctrl-013",
+        "name": [
+          {
+            "use": "official",
+            "family": "Synthea",
+            "given": [
+              "Isley"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1964-11-11"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e5b0fe3f-c45a-44c3-8389-0adf7ab58c2f",
+      "resource": {
+        "resourceType": "Condition",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "64859006",
+              "display": "Osteoporosis"
+            }
+          ],
+          "text": "Osteoporosis"
+        },
+        "subject": {
+          "reference": "urn:uuid:465d29e4-52c6-4918-b2ad-274ec36792ba"
+        },
+        "onsetDateTime": "2022-05-11",
+        "note": [
+          {
+            "text": "Background chronic condition, stable on current therapy."
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Condition"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0f059e99-6899-4701-8508-64118d164308",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "519",
+              "display": "alendronate"
+            }
+          ],
+          "text": "alendronate"
+        },
+        "subject": {
+          "reference": "urn:uuid:465d29e4-52c6-4918-b2ad-274ec36792ba"
+        },
+        "authoredOn": "2022-05-11",
+        "dosageInstruction": [
+          {
+            "text": "70 mg PO once weekly."
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    }
+  ]
+}

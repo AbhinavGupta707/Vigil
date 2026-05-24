@@ -1,0 +1,273 @@
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:07db437a-c6a2-4fd9-9ec9-abe86da34ed3",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "vigil-c3-010",
+        "name": [
+          {
+            "use": "official",
+            "family": "Synthea",
+            "given": [
+              "Kit"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1943-01-01"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:49d639f7-d5d3-4e9c-b5ac-009fa66bdccd",
+      "resource": {
+        "resourceType": "Condition",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "44054006",
+              "display": "Type 2 diabetes mellitus"
+            },
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "E11.9",
+              "display": "Type 2 diabetes mellitus without complications"
+            }
+          ],
+          "text": "Type 2 diabetes mellitus"
+        },
+        "subject": {
+          "reference": "urn:uuid:07db437a-c6a2-4fd9-9ec9-abe86da34ed3"
+        },
+        "onsetDateTime": "2014-05-13",
+        "note": [
+          {
+            "text": "Long-standing T2DM; eGFR 55. Recent HbA1c 58 mmol/mol."
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Condition"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:cded7303-d6a0-4ffa-a565-ddaad013c550",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "25789",
+              "display": "gliclazide"
+            }
+          ],
+          "text": "gliclazide"
+        },
+        "subject": {
+          "reference": "urn:uuid:07db437a-c6a2-4fd9-9ec9-abe86da34ed3"
+        },
+        "authoredOn": "2026-03-11",
+        "dosageInstruction": [
+          {
+            "text": "80 mg PO twice daily for glycaemic control."
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:39b454dc-1183-4bfd-89f6-c571125f12f5",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "6809",
+              "display": "metformin"
+            }
+          ],
+          "text": "metformin"
+        },
+        "subject": {
+          "reference": "urn:uuid:07db437a-c6a2-4fd9-9ec9-abe86da34ed3"
+        },
+        "authoredOn": "2026-03-11",
+        "dosageInstruction": [
+          {
+            "text": "500 mg PO twice daily."
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:fc98967c-7cc5-420d-9ef2-16f2d141f698",
+      "resource": {
+        "resourceType": "Condition",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "271327008",
+              "display": "Decreased blood glucose concentration"
+            },
+            {
+              "system": "http://snomed.info/sct",
+              "code": "302866003",
+              "display": "Hypoglycaemia"
+            }
+          ],
+          "text": "Decreased blood glucose concentration"
+        },
+        "subject": {
+          "reference": "urn:uuid:07db437a-c6a2-4fd9-9ec9-abe86da34ed3"
+        },
+        "onsetDateTime": "2026-04-13",
+        "note": [
+          {
+            "text": "Severe hypoglycaemia on sulfonylurea in patient \u226575y."
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Condition"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:baa494a0-75d7-4a2c-aee9-8b23846216f4",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2345-7",
+              "display": "Glucose [Mass/volume] in Serum or Plasma"
+            }
+          ],
+          "text": "Glucose [Mass/volume] in Serum or Plasma"
+        },
+        "subject": {
+          "reference": "urn:uuid:07db437a-c6a2-4fd9-9ec9-abe86da34ed3"
+        },
+        "effectiveDateTime": "2026-04-13",
+        "valueQuantity": {
+          "value": 2.5,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "LL"
+              }
+            ]
+          }
+        ],
+        "note": [
+          {
+            "text": "Recurrent low glucose alarms on sulfonylurea therapy."
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:6f630393-a3d0-4cfe-b470-0e5bef293c03",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "vigil-c1-002",
+        "name": [
+          {
+            "use": "official",
+            "family": "Synthea",
+            "given": [
+              "Blair"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1958-04-01"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4073bfbf-9dd1-4478-bd15-ee48866aefd0",
+      "resource": {
+        "resourceType": "Condition",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "49436004",
+              "display": "Atrial fibrillation"
+            },
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "I48.91",
+              "display": "Unspecified atrial fibrillation"
+            }
+          ],
+          "text": "Atrial fibrillation"
+        },
+        "subject": {
+          "reference": "urn:uuid:6f630393-a3d0-4cfe-b470-0e5bef293c03"
+        },
+        "onsetDateTime": "2023-05-11",
+        "note": [
+          {
+            "text": "Paroxysmal atrial fibrillation, CHA2DS2-VASc 4. On rate + rhythm control + anticoagulation."
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Condition"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:73239943-75ec-4970-bc4e-d086e9203729",
+      "resource": {
+        "resourceType": "Condition",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "38341003",
+              "display": "Hypertensive disorder"
+            },
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "I10",
+              "display": "Essential (primary) hypertension"
+            }
+          ],
+          "text": "Hypertensive disorder"
+        },
+        "subject": {
+          "reference": "urn:uuid:6f630393-a3d0-4cfe-b470-0e5bef293c03"
+        },
+        "onsetDateTime": "2018-05-12",
+        "note": [
+          {
+            "text": "Long-standing essential hypertension. BP usually 135-145 / 80-90."
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Condition"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:49b5cda4-6ceb-4971-b4c9-849e91336d37",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "11289",
+              "display": "warfarin"
+            }
+          ],
+          "text": "warfarin"
+        },
+        "subject": {
+          "reference": "urn:uuid:6f630393-a3d0-4cfe-b470-0e5bef293c03"
+        },
+        "authoredOn": "2026-03-11",
+        "dosageInstruction": [
+          {
+            "text": "3 mg PO daily, dose-adjusted to INR target 2.0-3.0."
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:2cb1ea63-f204-45e4-a506-f3bf7a68142e",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "703",
+              "display": "amiodarone"
+            }
+          ],
+          "text": "amiodarone"
+        },
+        "subject": {
+          "reference": "urn:uuid:6f630393-a3d0-4cfe-b470-0e5bef293c03"
+        },
+        "authoredOn": "2026-03-11",
+        "dosageInstruction": [
+          {
+            "text": "200 mg PO daily (post-load) for AF rhythm control."
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:988af7b9-1af5-40c7-b67f-d67dd67ab4eb",
+      "resource": {
+        "resourceType": "Condition",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "74474003",
+              "display": "Gastrointestinal hemorrhage"
+            },
+            {
+              "system": "http://snomed.info/sct",
+              "code": "131148009",
+              "display": "Bleeding"
+            }
+          ],
+          "text": "Gastrointestinal hemorrhage"
+        },
+        "subject": {
+          "reference": "urn:uuid:6f630393-a3d0-4cfe-b470-0e5bef293c03"
+        },
+        "onsetDateTime": "2026-04-25",
+        "note": [
+          {
+            "text": "Acute upper GI bleed, transfused 3 units PRBC. Warfarin held; INR 4.8 on admission."
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Condition"
+      }
+    }
+  ]
+}
