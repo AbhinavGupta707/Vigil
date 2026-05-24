@@ -1,0 +1,15 @@
+{
+  "source": "FDA openFDA Drug Event API",
+  "endpoint": "https://api.fda.gov/drug/event.json",
+  "retrieved_at": "2026-05-10T21:00:01.411660+00:00",
+  "top_n_events": 500,
+  "curated_pair_count": 30,
+  "total_rows": 530,
+  "license_note": "openFDA data is public domain. Use is governed by openFDA terms of service: https://open.fda.gov/terms/",
+  "schema": {
+    "drug": "RxNorm-equivalent name (lowercase) or null for top-events rows",
+    "event": "MedDRA Preferred Term (PT)",
+    "report_count": "Total FAERS reports matching the row",
+    "source": "openfda_top_events | openfda_curated_pair"
+  }
+}
