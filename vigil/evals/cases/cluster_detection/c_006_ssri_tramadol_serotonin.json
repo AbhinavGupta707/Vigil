@@ -1,0 +1,27 @@
+{
+  "case_id": "c_006_ssri_tramadol_serotonin",
+  "category": "true_positive",
+  "description": "Serotonin syndrome cluster — sertraline (rxnorm 36437) + tramadol (rxnorm 10689) in 9 patients with major depression on chronic pain therapy. 10 serotonin-syndrome events in 30d vs FAERS prior of ~0.3; CYP2D6 and serotonergic synergy mechanism.",
+  "cohort_snapshot": {
+    "n_patients": 9,
+    "stratum": {
+      "drug_combination": ["36437", "10689"],
+      "condition_combination": ["370143000"],
+      "age_band": "40-64",
+      "sex": null,
+      "event_condition": "23373008"
+    },
+    "window_days": 30,
+    "observed_events": 10,
+    "baseline_expected": 0.3,
+    "baseline_source": "faers_prior"
+  },
+  "expected": {
+    "flag": true,
+    "z_score": {"min": 3.0, "max": 100.0},
+    "bocpd_posterior": {"min": 0.95, "max": 1.0},
+    "cusum_alarmed": true,
+    "agreeing_methods": ["poisson_z", "bocpd", "cusum"],
+    "bh_q_value": {"max": 0.05}
+  }
+}

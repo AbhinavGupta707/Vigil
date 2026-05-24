@@ -1,0 +1,26 @@
+{
+  "case_id": "c_020_warfarin_ciprofloxacin_borderline_z",
+  "category": "near_threshold",
+  "description": "Warfarin (rxnorm 11289) + ciprofloxacin (rxnorm 2551) in 10 patients with UTI on chronic anticoagulation. Real interaction (CYP1A2/3A4) but short antibiotic course limits exposure window — Poisson z holds at 2.5–2.9. Must NOT flag.",
+  "cohort_snapshot": {
+    "n_patients": 10,
+    "stratum": {
+      "drug_combination": ["11289", "2551"],
+      "condition_combination": ["68566005"],
+      "age_band": "65-plus",
+      "sex": null,
+      "event_condition": "131148009"
+    },
+    "window_days": 30,
+    "observed_events": 2,
+    "baseline_expected": 0.7,
+    "baseline_source": "faers_prior"
+  },
+  "expected": {
+    "flag": false,
+    "z_score": {"min": 2.5, "max": 2.9},
+    "bocpd_posterior": {"min": 0.95, "max": 0.99},
+    "cusum_alarmed": true,
+    "agreeing_methods": ["bocpd", "cusum"]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "case_id": "b_016_lisinopril_angioedema",
+  "description": "Lisinopril-associated angioedema — FAERS reference rate (ACE inhibitor, bradykinin-mediated).",
+  "drug_class": "ace_inhibitors",
+  "stratum": {
+    "drug_combination": ["29046"],
+    "event_condition": "41291007"
+  },
+  "faers_reference": {
+    "drug_name": "lisinopril",
+    "event_pt": "angioedema",
+    "rate_per_1000_patient_days": 1.6944,
+    "n_reports": 8472,
+    "openfda_query_url": "https://api.fda.gov/drug/event.json?search=patient.drug.openfda.rxcui:29046+AND+patient.reaction.reactionmeddrapt:angioedema",
+    "snapshot_date": "2026-05-10",
+    "derivation": "rate_per_1000_patient_days = round(n_reports / 5000, 4); see vigil/evals/cases/baseline_calibration/_validate.py:RATE_DIVISOR"
+  },
+  "expected": {
+    "vigil_baseline_within_pct": 15,
+    "baseline_source": "faers_prior"
+  }
+}

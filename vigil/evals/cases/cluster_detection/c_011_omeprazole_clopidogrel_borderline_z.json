@@ -1,0 +1,26 @@
+{
+  "case_id": "c_011_omeprazole_clopidogrel_borderline_z",
+  "category": "near_threshold",
+  "description": "PPI–clopidogrel interaction debate — omeprazole (rxnorm 7646) + clopidogrel (rxnorm 32968) in 9 post-PCI patients. 2 MACE events in 30d vs prior 0.7; Poisson z lands in the 2.5–2.9 borderline band so ensemble must NOT flag despite BOCPD and CUSUM agreeing.",
+  "cohort_snapshot": {
+    "n_patients": 9,
+    "stratum": {
+      "drug_combination": ["7646", "32968"],
+      "condition_combination": ["22298006"],
+      "age_band": "65-plus",
+      "sex": null,
+      "event_condition": "57054005"
+    },
+    "window_days": 30,
+    "observed_events": 2,
+    "baseline_expected": 0.7,
+    "baseline_source": "faers_prior"
+  },
+  "expected": {
+    "flag": false,
+    "z_score": {"min": 2.5, "max": 2.9},
+    "bocpd_posterior": {"min": 0.95, "max": 0.99},
+    "cusum_alarmed": true,
+    "agreeing_methods": ["bocpd", "cusum"]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "case_id": "c_030_ibuprofen_dyspepsia_null",
+  "category": "null",
+  "description": "Ibuprofen (rxnorm 5640) monotherapy at OTC dose in 23 musculoskeletal-pain patients. Dyspepsia is a NSAID-class AE but observed matches baseline; no signal.",
+  "cohort_snapshot": {
+    "n_patients": 23,
+    "stratum": {
+      "drug_combination": ["5640"],
+      "condition_combination": ["161891005"],
+      "age_band": "40-64",
+      "sex": null,
+      "event_condition": "162031009"
+    },
+    "window_days": 30,
+    "observed_events": 2,
+    "baseline_expected": 2.4,
+    "baseline_source": "faers_prior"
+  },
+  "expected": {
+    "flag": false,
+    "z_score": {"min": -0.5, "max": 1.5},
+    "bocpd_posterior": {"min": 0.0, "max": 0.4},
+    "cusum_alarmed": false,
+    "agreeing_methods": []
+  }
+}

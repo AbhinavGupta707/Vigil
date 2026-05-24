@@ -1,0 +1,26 @@
+{
+  "case_id": "c_024_levothyroxine_tremor_null",
+  "category": "null",
+  "description": "Levothyroxine (rxnorm 10582) monotherapy in 16 hypothyroid patients on a stable dose. Tremor is an over-replacement AE but observed rate is below expected; no signal.",
+  "cohort_snapshot": {
+    "n_patients": 16,
+    "stratum": {
+      "drug_combination": ["10582"],
+      "condition_combination": ["40930008"],
+      "age_band": "40-64",
+      "sex": null,
+      "event_condition": "26079004"
+    },
+    "window_days": 30,
+    "observed_events": 0,
+    "baseline_expected": 0.8,
+    "baseline_source": "faers_prior"
+  },
+  "expected": {
+    "flag": false,
+    "z_score": {"min": -1.0, "max": 1.0},
+    "bocpd_posterior": {"min": 0.0, "max": 0.4},
+    "cusum_alarmed": false,
+    "agreeing_methods": []
+  }
+}

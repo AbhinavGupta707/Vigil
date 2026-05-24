@@ -1,0 +1,22 @@
+{
+  "case_id": "b_009_methotrexate_neutropenia",
+  "description": "Methotrexate-associated neutropenia — FAERS reference rate (DMARD, marrow toxicity).",
+  "drug_class": "dmards",
+  "stratum": {
+    "drug_combination": ["6851"],
+    "event_condition": "165517008"
+  },
+  "faers_reference": {
+    "drug_name": "methotrexate",
+    "event_pt": "neutropenia",
+    "rate_per_1000_patient_days": 2.7106,
+    "n_reports": 13553,
+    "openfda_query_url": "https://api.fda.gov/drug/event.json?search=patient.drug.openfda.rxcui:6851+AND+patient.reaction.reactionmeddrapt:neutropenia",
+    "snapshot_date": "2026-05-10",
+    "derivation": "rate_per_1000_patient_days = round(n_reports / 5000, 4); see vigil/evals/cases/baseline_calibration/_validate.py:RATE_DIVISOR"
+  },
+  "expected": {
+    "vigil_baseline_within_pct": 15,
+    "baseline_source": "faers_prior"
+  }
+}

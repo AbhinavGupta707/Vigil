@@ -1,0 +1,22 @@
+{
+  "case_id": "b_010_methotrexate_pancytopenia",
+  "description": "Methotrexate-associated pancytopenia — FAERS reference rate (DMARD, severe marrow suppression).",
+  "drug_class": "dmards",
+  "stratum": {
+    "drug_combination": ["6851"],
+    "event_condition": "127034005"
+  },
+  "faers_reference": {
+    "drug_name": "methotrexate",
+    "event_pt": "pancytopenia",
+    "rate_per_1000_patient_days": 1.437,
+    "n_reports": 7185,
+    "openfda_query_url": "https://api.fda.gov/drug/event.json?search=patient.drug.openfda.rxcui:6851+AND+patient.reaction.reactionmeddrapt:pancytopenia",
+    "snapshot_date": "2026-05-10",
+    "derivation": "rate_per_1000_patient_days = round(n_reports / 5000, 4); see vigil/evals/cases/baseline_calibration/_validate.py:RATE_DIVISOR"
+  },
+  "expected": {
+    "vigil_baseline_within_pct": 15,
+    "baseline_source": "faers_prior"
+  }
+}

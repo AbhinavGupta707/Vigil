@@ -1,0 +1,22 @@
+{
+  "case_id": "b_006_naproxen_acute_kidney_injury",
+  "description": "Naproxen-associated acute kidney injury — FAERS reference rate (NSAID, propionic-acid derivative).",
+  "drug_class": "nsaids",
+  "stratum": {
+    "drug_combination": ["7258"],
+    "event_condition": "14669001"
+  },
+  "faers_reference": {
+    "drug_name": "naproxen",
+    "event_pt": "acute kidney injury",
+    "rate_per_1000_patient_days": 0.5354,
+    "n_reports": 2677,
+    "openfda_query_url": "https://api.fda.gov/drug/event.json?search=patient.drug.openfda.rxcui:7258+AND+patient.reaction.reactionmeddrapt:acute+kidney+injury",
+    "snapshot_date": "2026-05-10",
+    "derivation": "rate_per_1000_patient_days = round(n_reports / 5000, 4); see vigil/evals/cases/baseline_calibration/_validate.py:RATE_DIVISOR"
+  },
+  "expected": {
+    "vigil_baseline_within_pct": 15,
+    "baseline_source": "faers_prior"
+  }
+}

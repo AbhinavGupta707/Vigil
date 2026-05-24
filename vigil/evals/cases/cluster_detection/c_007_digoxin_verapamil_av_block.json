@@ -1,0 +1,27 @@
+{
+  "case_id": "c_007_digoxin_verapamil_av_block",
+  "category": "true_positive",
+  "description": "Digoxin toxicity cluster — digoxin (rxnorm 3407) + verapamil (rxnorm 11170) in 7 AF patients. P-glycoprotein inhibition raises digoxin levels; 8 AV-block events vs FAERS prior of ~0.15 expected over 30d.",
+  "cohort_snapshot": {
+    "n_patients": 7,
+    "stratum": {
+      "drug_combination": ["3407", "11170"],
+      "condition_combination": ["49436004"],
+      "age_band": "65-plus",
+      "sex": null,
+      "event_condition": "233916004"
+    },
+    "window_days": 30,
+    "observed_events": 8,
+    "baseline_expected": 0.15,
+    "baseline_source": "faers_prior"
+  },
+  "expected": {
+    "flag": true,
+    "z_score": {"min": 3.0, "max": 100.0},
+    "bocpd_posterior": {"min": 0.95, "max": 1.0},
+    "cusum_alarmed": true,
+    "agreeing_methods": ["poisson_z", "bocpd", "cusum"],
+    "bh_q_value": {"max": 0.05}
+  }
+}

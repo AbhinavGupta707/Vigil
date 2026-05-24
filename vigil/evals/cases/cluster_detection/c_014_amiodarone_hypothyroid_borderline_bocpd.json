@@ -1,0 +1,26 @@
+{
+  "case_id": "c_014_amiodarone_hypothyroid_borderline_bocpd",
+  "category": "near_threshold",
+  "description": "Amiodarone (rxnorm 703) monotherapy in 10 AF patients. Hypothyroidism develops slowly and unevenly; BOCPD posterior lands in the 0.85–0.94 band — strong but not >0.95. Ensemble must NOT flag.",
+  "cohort_snapshot": {
+    "n_patients": 10,
+    "stratum": {
+      "drug_combination": ["703"],
+      "condition_combination": ["49436004"],
+      "age_band": "65-plus",
+      "sex": null,
+      "event_condition": "40930008"
+    },
+    "window_days": 30,
+    "observed_events": 3,
+    "baseline_expected": 0.9,
+    "baseline_source": "faers_prior"
+  },
+  "expected": {
+    "flag": false,
+    "z_score": {"min": 3.0, "max": 4.0},
+    "bocpd_posterior": {"min": 0.85, "max": 0.94},
+    "cusum_alarmed": true,
+    "agreeing_methods": ["poisson_z", "cusum"]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "case_id": "c_027_hctz_dizziness_null",
+  "category": "null",
+  "description": "Hydrochlorothiazide (rxnorm 5487) monotherapy in 17 hypertensive patients on a stable low dose. Dizziness baseline matches observed; no signal.",
+  "cohort_snapshot": {
+    "n_patients": 17,
+    "stratum": {
+      "drug_combination": ["5487"],
+      "condition_combination": ["38341003"],
+      "age_band": "40-64",
+      "sex": null,
+      "event_condition": "404640003"
+    },
+    "window_days": 30,
+    "observed_events": 1,
+    "baseline_expected": 1.3,
+    "baseline_source": "faers_prior"
+  },
+  "expected": {
+    "flag": false,
+    "z_score": {"min": -0.5, "max": 1.5},
+    "bocpd_posterior": {"min": 0.0, "max": 0.4},
+    "cusum_alarmed": false,
+    "agreeing_methods": []
+  }
+}

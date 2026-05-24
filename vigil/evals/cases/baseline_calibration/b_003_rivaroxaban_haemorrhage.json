@@ -1,0 +1,22 @@
+{
+  "case_id": "b_003_rivaroxaban_haemorrhage",
+  "description": "Rivaroxaban-associated haemorrhage — FAERS reference rate (DOAC, factor Xa inhibitor).",
+  "drug_class": "anticoagulants",
+  "stratum": {
+    "drug_combination": ["1114195"],
+    "event_condition": "131148009"
+  },
+  "faers_reference": {
+    "drug_name": "rivaroxaban",
+    "event_pt": "haemorrhage",
+    "rate_per_1000_patient_days": 0.932,
+    "n_reports": 4660,
+    "openfda_query_url": "https://api.fda.gov/drug/event.json?search=patient.drug.openfda.rxcui:1114195+AND+patient.reaction.reactionmeddrapt:haemorrhage",
+    "snapshot_date": "2026-05-10",
+    "derivation": "rate_per_1000_patient_days = round(n_reports / 5000, 4); see vigil/evals/cases/baseline_calibration/_validate.py:RATE_DIVISOR"
+  },
+  "expected": {
+    "vigil_baseline_within_pct": 15,
+    "baseline_source": "faers_prior"
+  }
+}

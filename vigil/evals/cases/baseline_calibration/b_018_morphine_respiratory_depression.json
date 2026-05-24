@@ -1,0 +1,22 @@
+{
+  "case_id": "b_018_morphine_respiratory_depression",
+  "description": "Morphine-associated respiratory depression — FAERS reference rate (full mu-opioid agonist).",
+  "drug_class": "opioids",
+  "stratum": {
+    "drug_combination": ["7052"],
+    "event_condition": "78544002"
+  },
+  "faers_reference": {
+    "drug_name": "morphine",
+    "event_pt": "respiratory depression",
+    "rate_per_1000_patient_days": 0.3042,
+    "n_reports": 1521,
+    "openfda_query_url": "https://api.fda.gov/drug/event.json?search=patient.drug.openfda.rxcui:7052+AND+patient.reaction.reactionmeddrapt:respiratory+depression",
+    "snapshot_date": "2026-05-10",
+    "derivation": "rate_per_1000_patient_days = round(n_reports / 5000, 4); see vigil/evals/cases/baseline_calibration/_validate.py:RATE_DIVISOR"
+  },
+  "expected": {
+    "vigil_baseline_within_pct": 15,
+    "baseline_source": "faers_prior"
+  }
+}

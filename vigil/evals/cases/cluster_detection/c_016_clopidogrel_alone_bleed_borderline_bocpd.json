@@ -1,0 +1,26 @@
+{
+  "case_id": "c_016_clopidogrel_alone_bleed_borderline_bocpd",
+  "category": "near_threshold",
+  "description": "Clopidogrel (rxnorm 32968) monotherapy in 13 stable CAD patients. 3 minor-bleed events; chronic baseline drift rather than abrupt change → BOCPD posterior in 0.85–0.94 band. Must NOT flag.",
+  "cohort_snapshot": {
+    "n_patients": 13,
+    "stratum": {
+      "drug_combination": ["32968"],
+      "condition_combination": ["53741008"],
+      "age_band": "65-plus",
+      "sex": null,
+      "event_condition": "131148009"
+    },
+    "window_days": 30,
+    "observed_events": 3,
+    "baseline_expected": 0.95,
+    "baseline_source": "faers_prior"
+  },
+  "expected": {
+    "flag": false,
+    "z_score": {"min": 3.0, "max": 4.0},
+    "bocpd_posterior": {"min": 0.85, "max": 0.94},
+    "cusum_alarmed": true,
+    "agreeing_methods": ["poisson_z", "cusum"]
+  }
+}

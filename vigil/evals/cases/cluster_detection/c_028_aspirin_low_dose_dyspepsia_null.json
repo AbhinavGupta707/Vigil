@@ -1,0 +1,26 @@
+{
+  "case_id": "c_028_aspirin_low_dose_dyspepsia_null",
+  "category": "null",
+  "description": "Low-dose aspirin (rxnorm 1191) for cardioprotection in 25 CAD patients. Dyspepsia is a common AE but observed rate matches baseline; no signal.",
+  "cohort_snapshot": {
+    "n_patients": 25,
+    "stratum": {
+      "drug_combination": ["1191"],
+      "condition_combination": ["53741008"],
+      "age_band": "65-plus",
+      "sex": null,
+      "event_condition": "162031009"
+    },
+    "window_days": 30,
+    "observed_events": 2,
+    "baseline_expected": 2.5,
+    "baseline_source": "faers_prior"
+  },
+  "expected": {
+    "flag": false,
+    "z_score": {"min": -0.5, "max": 1.0},
+    "bocpd_posterior": {"min": 0.0, "max": 0.4},
+    "cusum_alarmed": false,
+    "agreeing_methods": []
+  }
+}

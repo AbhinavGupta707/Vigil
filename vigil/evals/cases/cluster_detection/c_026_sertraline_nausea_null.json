@@ -1,0 +1,26 @@
+{
+  "case_id": "c_026_sertraline_nausea_null",
+  "category": "null",
+  "description": "Sertraline (rxnorm 36437) monotherapy in 19 patients with major depression. Nausea is the most common SSRI initiation AE but observed matches baseline; no signal.",
+  "cohort_snapshot": {
+    "n_patients": 19,
+    "stratum": {
+      "drug_combination": ["36437"],
+      "condition_combination": ["370143000"],
+      "age_band": "40-64",
+      "sex": null,
+      "event_condition": "422587007"
+    },
+    "window_days": 30,
+    "observed_events": 3,
+    "baseline_expected": 2.8,
+    "baseline_source": "faers_prior"
+  },
+  "expected": {
+    "flag": false,
+    "z_score": {"min": -0.2, "max": 1.0},
+    "bocpd_posterior": {"min": 0.0, "max": 0.4},
+    "cusum_alarmed": false,
+    "agreeing_methods": []
+  }
+}

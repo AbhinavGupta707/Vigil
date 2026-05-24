@@ -1,0 +1,30 @@
+{
+  "case_id": "c_004_methotrexate_hepatotoxicity",
+  "category": "true_positive",
+  "description": "V-CONT-001 hero cluster #4 — 8 RA/psoriasis patients on methotrexate (rxnorm 6851) with ALT elevations >3x ULN (LOINC 1742-6). 8 events vs FAERS prior of ~0.4 expected over 30d; cumulative hepatotoxicity well-described.",
+  "source_bundles": [
+    "vigil/fhir-bundles/patient-cluster-4/"
+  ],
+  "cohort_snapshot": {
+    "n_patients": 8,
+    "stratum": {
+      "drug_combination": ["6851"],
+      "condition_combination": ["69896004"],
+      "age_band": "40-64",
+      "sex": null,
+      "event_condition": "LFT_elevation"
+    },
+    "window_days": 30,
+    "observed_events": 8,
+    "baseline_expected": 0.4,
+    "baseline_source": "faers_prior"
+  },
+  "expected": {
+    "flag": true,
+    "z_score": {"min": 3.0, "max": 100.0},
+    "bocpd_posterior": {"min": 0.95, "max": 1.0},
+    "cusum_alarmed": true,
+    "agreeing_methods": ["poisson_z", "bocpd", "cusum"],
+    "bh_q_value": {"max": 0.05}
+  }
+}

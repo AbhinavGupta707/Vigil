@@ -1,0 +1,27 @@
+{
+  "case_id": "c_005_clopidogrel_aspirin_gi_bleed",
+  "category": "true_positive",
+  "description": "Dual antiplatelet therapy (DAPT) — clopidogrel (rxnorm 32968) + aspirin (rxnorm 1191) post-PCI. 12 GI-bleed events in 10 patients over 30d vs FAERS prior of ~0.6; well-known DAPT bleeding risk that the ensemble should flag.",
+  "cohort_snapshot": {
+    "n_patients": 10,
+    "stratum": {
+      "drug_combination": ["32968", "1191"],
+      "condition_combination": ["22298006"],
+      "age_band": "65-plus",
+      "sex": null,
+      "event_condition": "74474003"
+    },
+    "window_days": 30,
+    "observed_events": 12,
+    "baseline_expected": 0.6,
+    "baseline_source": "faers_prior"
+  },
+  "expected": {
+    "flag": true,
+    "z_score": {"min": 3.0, "max": 100.0},
+    "bocpd_posterior": {"min": 0.95, "max": 1.0},
+    "cusum_alarmed": true,
+    "agreeing_methods": ["poisson_z", "bocpd", "cusum"],
+    "bh_q_value": {"max": 0.05}
+  }
+}

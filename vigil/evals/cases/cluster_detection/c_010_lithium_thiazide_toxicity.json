@@ -1,0 +1,27 @@
+{
+  "case_id": "c_010_lithium_thiazide_toxicity",
+  "category": "true_positive",
+  "description": "Lithium toxicity cluster — lithium carbonate (rxnorm 6448) + hydrochlorothiazide (rxnorm 5487) in 6 bipolar patients with newly-added antihypertensive. Reduced renal lithium clearance; 8 toxicity events vs FAERS prior of ~0.12 expected over 30d.",
+  "cohort_snapshot": {
+    "n_patients": 6,
+    "stratum": {
+      "drug_combination": ["6448", "5487"],
+      "condition_combination": ["13746004"],
+      "age_band": "40-64",
+      "sex": null,
+      "event_condition": "295105005"
+    },
+    "window_days": 30,
+    "observed_events": 8,
+    "baseline_expected": 0.12,
+    "baseline_source": "faers_prior"
+  },
+  "expected": {
+    "flag": true,
+    "z_score": {"min": 3.0, "max": 100.0},
+    "bocpd_posterior": {"min": 0.95, "max": 1.0},
+    "cusum_alarmed": true,
+    "agreeing_methods": ["poisson_z", "bocpd", "cusum"],
+    "bh_q_value": {"max": 0.05}
+  }
+}

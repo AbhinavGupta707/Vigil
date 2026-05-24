@@ -1,0 +1,22 @@
+{
+  "case_id": "b_001_warfarin_haemorrhage",
+  "description": "Warfarin-associated haemorrhage — FAERS reference rate (anticoagulant, vitamin K antagonist).",
+  "drug_class": "anticoagulants",
+  "stratum": {
+    "drug_combination": ["11289"],
+    "event_condition": "131148009"
+  },
+  "faers_reference": {
+    "drug_name": "warfarin",
+    "event_pt": "haemorrhage",
+    "rate_per_1000_patient_days": 3.9546,
+    "n_reports": 19773,
+    "openfda_query_url": "https://api.fda.gov/drug/event.json?search=patient.drug.openfda.rxcui:11289+AND+patient.reaction.reactionmeddrapt:haemorrhage",
+    "snapshot_date": "2026-05-10",
+    "derivation": "rate_per_1000_patient_days = round(n_reports / 5000, 4); see vigil/evals/cases/baseline_calibration/_validate.py:RATE_DIVISOR"
+  },
+  "expected": {
+    "vigil_baseline_within_pct": 15,
+    "baseline_source": "faers_prior"
+  }
+}

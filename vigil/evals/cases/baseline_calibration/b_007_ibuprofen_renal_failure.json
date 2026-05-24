@@ -1,0 +1,22 @@
+{
+  "case_id": "b_007_ibuprofen_renal_failure",
+  "description": "Ibuprofen-associated renal failure — FAERS reference rate (NSAID, distinct PT from acute kidney injury).",
+  "drug_class": "nsaids",
+  "stratum": {
+    "drug_combination": ["5640"],
+    "event_condition": "42399005"
+  },
+  "faers_reference": {
+    "drug_name": "ibuprofen",
+    "event_pt": "renal failure",
+    "rate_per_1000_patient_days": 1.0458,
+    "n_reports": 5229,
+    "openfda_query_url": "https://api.fda.gov/drug/event.json?search=patient.drug.openfda.rxcui:5640+AND+patient.reaction.reactionmeddrapt:renal+failure",
+    "snapshot_date": "2026-05-10",
+    "derivation": "rate_per_1000_patient_days = round(n_reports / 5000, 4); see vigil/evals/cases/baseline_calibration/_validate.py:RATE_DIVISOR"
+  },
+  "expected": {
+    "vigil_baseline_within_pct": 15,
+    "baseline_source": "faers_prior"
+  }
+}

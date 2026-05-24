@@ -1,0 +1,26 @@
+{
+  "case_id": "c_029_pantoprazole_diarrhea_null",
+  "category": "null",
+  "description": "Pantoprazole (rxnorm 40790) monotherapy in 21 patients on chronic acid suppression. Diarrhea is a PPI-class AE but observed rate matches baseline; no signal.",
+  "cohort_snapshot": {
+    "n_patients": 21,
+    "stratum": {
+      "drug_combination": ["40790"],
+      "condition_combination": ["235595009"],
+      "age_band": "65-plus",
+      "sex": null,
+      "event_condition": "62315008"
+    },
+    "window_days": 30,
+    "observed_events": 1,
+    "baseline_expected": 1.4,
+    "baseline_source": "faers_prior"
+  },
+  "expected": {
+    "flag": false,
+    "z_score": {"min": -0.5, "max": 1.5},
+    "bocpd_posterior": {"min": 0.0, "max": 0.4},
+    "cusum_alarmed": false,
+    "agreeing_methods": []
+  }
+}

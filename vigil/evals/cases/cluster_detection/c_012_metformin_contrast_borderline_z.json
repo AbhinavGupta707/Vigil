@@ -1,0 +1,26 @@
+{
+  "case_id": "c_012_metformin_contrast_borderline_z",
+  "category": "near_threshold",
+  "description": "Metformin (rxnorm 6809) continued through iodinated-contrast CT scan in 12 T2DM patients. 2 mild AKI events vs prior 0.8 — modern guidance largely refutes the historical risk; Poisson z stays in the 2.5–2.9 band so the ensemble must NOT flag.",
+  "cohort_snapshot": {
+    "n_patients": 12,
+    "stratum": {
+      "drug_combination": ["6809"],
+      "condition_combination": ["44054006"],
+      "age_band": "65-plus",
+      "sex": null,
+      "event_condition": "14669001"
+    },
+    "window_days": 30,
+    "observed_events": 2,
+    "baseline_expected": 0.8,
+    "baseline_source": "faers_prior"
+  },
+  "expected": {
+    "flag": false,
+    "z_score": {"min": 2.5, "max": 2.9},
+    "bocpd_posterior": {"min": 0.95, "max": 0.99},
+    "cusum_alarmed": true,
+    "agreeing_methods": ["bocpd", "cusum"]
+  }
+}

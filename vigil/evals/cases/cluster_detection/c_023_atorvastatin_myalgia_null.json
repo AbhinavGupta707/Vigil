@@ -1,0 +1,26 @@
+{
+  "case_id": "c_023_atorvastatin_myalgia_null",
+  "category": "null",
+  "description": "Atorvastatin (rxnorm 83367) in 20 dyslipidemia patients without CYP3A4 inhibitors. Myalgia matches expected statin background rate; no signal.",
+  "cohort_snapshot": {
+    "n_patients": 20,
+    "stratum": {
+      "drug_combination": ["83367"],
+      "condition_combination": ["55822004"],
+      "age_band": "40-64",
+      "sex": null,
+      "event_condition": "68962001"
+    },
+    "window_days": 30,
+    "observed_events": 1,
+    "baseline_expected": 1.5,
+    "baseline_source": "faers_prior"
+  },
+  "expected": {
+    "flag": false,
+    "z_score": {"min": -1.0, "max": 1.5},
+    "bocpd_posterior": {"min": 0.0, "max": 0.5},
+    "cusum_alarmed": false,
+    "agreeing_methods": []
+  }
+}

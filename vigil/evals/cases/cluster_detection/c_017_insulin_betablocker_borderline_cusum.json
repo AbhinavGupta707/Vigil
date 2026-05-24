@@ -1,0 +1,26 @@
+{
+  "case_id": "c_017_insulin_betablocker_borderline_cusum",
+  "category": "near_threshold",
+  "description": "Insulin glargine (rxnorm 274783) + metoprolol (rxnorm 6918) in 9 T2DM patients with concurrent CHF. Beta-blocker masks adrenergic warning signs; CUSUM accumulates slowly without alarming. Must NOT flag.",
+  "cohort_snapshot": {
+    "n_patients": 9,
+    "stratum": {
+      "drug_combination": ["274783", "6918"],
+      "condition_combination": ["44054006", "84114007"],
+      "age_band": "65-plus",
+      "sex": null,
+      "event_condition": "302866003"
+    },
+    "window_days": 30,
+    "observed_events": 2,
+    "baseline_expected": 0.4,
+    "baseline_source": "faers_prior"
+  },
+  "expected": {
+    "flag": false,
+    "z_score": {"min": 3.0, "max": 4.5},
+    "bocpd_posterior": {"min": 0.95, "max": 0.99},
+    "cusum_alarmed": false,
+    "agreeing_methods": ["poisson_z", "bocpd"]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "case_id": "b_013_glimepiride_hypoglycaemia",
+  "description": "Glimepiride-associated hypoglycaemia — FAERS reference rate (sulfonylurea, third-generation).",
+  "drug_class": "sulfonylureas",
+  "stratum": {
+    "drug_combination": ["25789"],
+    "event_condition": "302866003"
+  },
+  "faers_reference": {
+    "drug_name": "glimepiride",
+    "event_pt": "hypoglycaemia",
+    "rate_per_1000_patient_days": 0.3526,
+    "n_reports": 1763,
+    "openfda_query_url": "https://api.fda.gov/drug/event.json?search=patient.drug.openfda.rxcui:25789+AND+patient.reaction.reactionmeddrapt:hypoglycaemia",
+    "snapshot_date": "2026-05-10",
+    "derivation": "rate_per_1000_patient_days = round(n_reports / 5000, 4); see vigil/evals/cases/baseline_calibration/_validate.py:RATE_DIVISOR"
+  },
+  "expected": {
+    "vigil_baseline_within_pct": 15,
+    "baseline_source": "faers_prior"
+  }
+}

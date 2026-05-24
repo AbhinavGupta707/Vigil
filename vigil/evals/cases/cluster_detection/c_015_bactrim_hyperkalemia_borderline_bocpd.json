@@ -1,0 +1,26 @@
+{
+  "case_id": "c_015_bactrim_hyperkalemia_borderline_bocpd",
+  "category": "near_threshold",
+  "description": "Trimethoprim-sulfamethoxazole (rxnorm 10180) + lisinopril (rxnorm 29046) in 7 patients with UTI on chronic ACE-i. 2 hyperkalemia events; trimethoprim blocks ENaC like amiloride. BOCPD posterior in 0.85–0.94 band — must NOT flag.",
+  "cohort_snapshot": {
+    "n_patients": 7,
+    "stratum": {
+      "drug_combination": ["10180", "29046"],
+      "condition_combination": ["68566005"],
+      "age_band": "65-plus",
+      "sex": null,
+      "event_condition": "14140009"
+    },
+    "window_days": 30,
+    "observed_events": 2,
+    "baseline_expected": 0.5,
+    "baseline_source": "faers_prior"
+  },
+  "expected": {
+    "flag": false,
+    "z_score": {"min": 3.0, "max": 4.5},
+    "bocpd_posterior": {"min": 0.85, "max": 0.94},
+    "cusum_alarmed": true,
+    "agreeing_methods": ["poisson_z", "cusum"]
+  }
+}

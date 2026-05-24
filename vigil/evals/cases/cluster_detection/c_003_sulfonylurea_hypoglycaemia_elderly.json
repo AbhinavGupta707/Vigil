@@ -1,0 +1,30 @@
+{
+  "case_id": "c_003_sulfonylurea_hypoglycaemia_elderly",
+  "category": "true_positive",
+  "description": "V-CONT-001 hero cluster #3 — 10 patients aged ≥75 with type-2 diabetes on gliclazide (rxnorm 25789). 10 hypoglycaemia events in 30d vs FAERS prior of ~0.3 expected; renal clearance falls with age and sulfonylureas accumulate.",
+  "source_bundles": [
+    "vigil/fhir-bundles/patient-cluster-3/"
+  ],
+  "cohort_snapshot": {
+    "n_patients": 10,
+    "stratum": {
+      "drug_combination": ["25789"],
+      "condition_combination": ["44054006"],
+      "age_band": "75-plus",
+      "sex": null,
+      "event_condition": "302866003"
+    },
+    "window_days": 30,
+    "observed_events": 10,
+    "baseline_expected": 0.3,
+    "baseline_source": "faers_prior"
+  },
+  "expected": {
+    "flag": true,
+    "z_score": {"min": 3.0, "max": 100.0},
+    "bocpd_posterior": {"min": 0.95, "max": 1.0},
+    "cusum_alarmed": true,
+    "agreeing_methods": ["poisson_z", "bocpd", "cusum"],
+    "bh_q_value": {"max": 0.05}
+  }
+}

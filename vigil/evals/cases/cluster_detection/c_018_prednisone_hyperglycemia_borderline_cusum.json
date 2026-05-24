@@ -1,0 +1,26 @@
+{
+  "case_id": "c_018_prednisone_hyperglycemia_borderline_cusum",
+  "category": "near_threshold",
+  "description": "Prednisone (rxnorm 8640) tapers in 14 patients with autoimmune disorders. Steroid-induced hyperglycemia rises gradually with dose; CUSUM accumulates but stays below decision threshold. Must NOT flag.",
+  "cohort_snapshot": {
+    "n_patients": 14,
+    "stratum": {
+      "drug_combination": ["8640"],
+      "condition_combination": ["55464009"],
+      "age_band": "40-64",
+      "sex": null,
+      "event_condition": "80394007"
+    },
+    "window_days": 30,
+    "observed_events": 3,
+    "baseline_expected": 0.8,
+    "baseline_source": "faers_prior"
+  },
+  "expected": {
+    "flag": false,
+    "z_score": {"min": 3.0, "max": 4.0},
+    "bocpd_posterior": {"min": 0.95, "max": 0.99},
+    "cusum_alarmed": false,
+    "agreeing_methods": ["poisson_z", "bocpd"]
+  }
+}

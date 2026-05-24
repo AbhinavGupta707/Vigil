@@ -1,0 +1,22 @@
+{
+  "case_id": "b_017_amiodarone_thyroid_disorder",
+  "description": "Amiodarone-associated thyroid disorder — FAERS reference rate (Class III antiarrhythmic, iodine-rich).",
+  "drug_class": "antiarrhythmics",
+  "stratum": {
+    "drug_combination": ["703"],
+    "event_condition": "14304000"
+  },
+  "faers_reference": {
+    "drug_name": "amiodarone",
+    "event_pt": "thyroid disorder",
+    "rate_per_1000_patient_days": 0.083,
+    "n_reports": 415,
+    "openfda_query_url": "https://api.fda.gov/drug/event.json?search=patient.drug.openfda.rxcui:703+AND+patient.reaction.reactionmeddrapt:thyroid+disorder",
+    "snapshot_date": "2026-05-10",
+    "derivation": "rate_per_1000_patient_days = round(n_reports / 5000, 4); see vigil/evals/cases/baseline_calibration/_validate.py:RATE_DIVISOR"
+  },
+  "expected": {
+    "vigil_baseline_within_pct": 15,
+    "baseline_source": "faers_prior"
+  }
+}

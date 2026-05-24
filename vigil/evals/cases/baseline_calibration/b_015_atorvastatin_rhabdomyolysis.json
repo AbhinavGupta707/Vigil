@@ -1,0 +1,22 @@
+{
+  "case_id": "b_015_atorvastatin_rhabdomyolysis",
+  "description": "Atorvastatin-associated rhabdomyolysis — FAERS reference rate (statin, severe muscle toxicity).",
+  "drug_class": "statins",
+  "stratum": {
+    "drug_combination": ["83367"],
+    "event_condition": "240131006"
+  },
+  "faers_reference": {
+    "drug_name": "atorvastatin",
+    "event_pt": "rhabdomyolysis",
+    "rate_per_1000_patient_days": 0.843,
+    "n_reports": 4215,
+    "openfda_query_url": "https://api.fda.gov/drug/event.json?search=patient.drug.openfda.rxcui:83367+AND+patient.reaction.reactionmeddrapt:rhabdomyolysis",
+    "snapshot_date": "2026-05-10",
+    "derivation": "rate_per_1000_patient_days = round(n_reports / 5000, 4); see vigil/evals/cases/baseline_calibration/_validate.py:RATE_DIVISOR"
+  },
+  "expected": {
+    "vigil_baseline_within_pct": 15,
+    "baseline_source": "faers_prior"
+  }
+}

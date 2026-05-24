@@ -1,0 +1,26 @@
+{
+  "case_id": "c_013_levothyroxine_calcium_borderline_z",
+  "category": "near_threshold",
+  "description": "Levothyroxine (rxnorm 10582) + calcium-carbonate (rxnorm 1898) co-administration in 14 post-menopausal patients. Reduced T4 absorption; 2 elevated-TSH events vs prior 1.0 — Poisson z just below threshold (z≈2.5–2.9). Must NOT flag.",
+  "cohort_snapshot": {
+    "n_patients": 14,
+    "stratum": {
+      "drug_combination": ["10582", "1898"],
+      "condition_combination": ["40930008"],
+      "age_band": "65-plus",
+      "sex": "female",
+      "event_condition": "83986005"
+    },
+    "window_days": 30,
+    "observed_events": 2,
+    "baseline_expected": 1.0,
+    "baseline_source": "faers_prior"
+  },
+  "expected": {
+    "flag": false,
+    "z_score": {"min": 2.5, "max": 2.9},
+    "bocpd_posterior": {"min": 0.95, "max": 0.99},
+    "cusum_alarmed": true,
+    "agreeing_methods": ["bocpd", "cusum"]
+  }
+}

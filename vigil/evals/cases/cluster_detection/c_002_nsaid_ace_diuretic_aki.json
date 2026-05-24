@@ -1,0 +1,30 @@
+{
+  "case_id": "c_002_nsaid_ace_diuretic_aki",
+  "category": "true_positive",
+  "description": "V-CONT-001 hero cluster #2 — 12 hypertensive patients on the 'triple whammy' (NSAID ibuprofen rxnorm 5640 + ACE-inhibitor lisinopril rxnorm 29046 + loop diuretic furosemide rxnorm 4603). 12 AKI events vs FAERS prior of ~0.5 expected over 30d; renal-perfusion mechanism well-documented.",
+  "source_bundles": [
+    "vigil/fhir-bundles/patient-cluster-2/"
+  ],
+  "cohort_snapshot": {
+    "n_patients": 12,
+    "stratum": {
+      "drug_combination": ["5640", "29046", "4603"],
+      "condition_combination": ["38341003"],
+      "age_band": "65-plus",
+      "sex": null,
+      "event_condition": "14669001"
+    },
+    "window_days": 30,
+    "observed_events": 12,
+    "baseline_expected": 0.5,
+    "baseline_source": "faers_prior"
+  },
+  "expected": {
+    "flag": true,
+    "z_score": {"min": 3.0, "max": 100.0},
+    "bocpd_posterior": {"min": 0.95, "max": 1.0},
+    "cusum_alarmed": true,
+    "agreeing_methods": ["poisson_z", "bocpd", "cusum"],
+    "bh_q_value": {"max": 0.05}
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "case_id": "c_019_thiazide_hyponatremia_borderline_cusum",
+  "category": "near_threshold",
+  "description": "Hydrochlorothiazide (rxnorm 5487) monotherapy in 11 elderly hypertensive patients. Hyponatremia trickles in slowly with dose escalation; CUSUM stays below decision threshold. Must NOT flag.",
+  "cohort_snapshot": {
+    "n_patients": 11,
+    "stratum": {
+      "drug_combination": ["5487"],
+      "condition_combination": ["38341003"],
+      "age_band": "65-plus",
+      "sex": null,
+      "event_condition": "89627008"
+    },
+    "window_days": 30,
+    "observed_events": 3,
+    "baseline_expected": 0.7,
+    "baseline_source": "faers_prior"
+  },
+  "expected": {
+    "flag": false,
+    "z_score": {"min": 3.0, "max": 4.0},
+    "bocpd_posterior": {"min": 0.95, "max": 0.99},
+    "cusum_alarmed": false,
+    "agreeing_methods": ["poisson_z", "bocpd"]
+  }
+}

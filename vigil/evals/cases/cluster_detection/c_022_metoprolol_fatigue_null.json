@@ -1,0 +1,26 @@
+{
+  "case_id": "c_022_metoprolol_fatigue_null",
+  "category": "null",
+  "description": "Metoprolol (rxnorm 6918) monotherapy in 18 patients with stable HTN. Fatigue is a common beta-blocker AE but observed rate equals baseline; no signal.",
+  "cohort_snapshot": {
+    "n_patients": 18,
+    "stratum": {
+      "drug_combination": ["6918"],
+      "condition_combination": ["38341003"],
+      "age_band": "40-64",
+      "sex": null,
+      "event_condition": "84229001"
+    },
+    "window_days": 30,
+    "observed_events": 2,
+    "baseline_expected": 2.2,
+    "baseline_source": "faers_prior"
+  },
+  "expected": {
+    "flag": false,
+    "z_score": {"min": -0.5, "max": 1.9},
+    "bocpd_posterior": {"min": 0.0, "max": 0.5},
+    "cusum_alarmed": false,
+    "agreeing_methods": []
+  }
+}

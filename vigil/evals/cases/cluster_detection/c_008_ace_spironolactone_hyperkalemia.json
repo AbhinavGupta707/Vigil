@@ -1,0 +1,27 @@
+{
+  "case_id": "c_008_ace_spironolactone_hyperkalemia",
+  "category": "true_positive",
+  "description": "Hyperkalemia cluster — lisinopril (rxnorm 29046) + spironolactone (rxnorm 9997) in 11 heart-failure patients. Dual RAAS-blockade with K-sparing diuretic; 12 hyperkalemia events vs FAERS prior of ~0.7 expected over 30d.",
+  "cohort_snapshot": {
+    "n_patients": 11,
+    "stratum": {
+      "drug_combination": ["29046", "9997"],
+      "condition_combination": ["84114007"],
+      "age_band": "65-plus",
+      "sex": null,
+      "event_condition": "14140009"
+    },
+    "window_days": 30,
+    "observed_events": 12,
+    "baseline_expected": 0.7,
+    "baseline_source": "faers_prior"
+  },
+  "expected": {
+    "flag": true,
+    "z_score": {"min": 3.0, "max": 100.0},
+    "bocpd_posterior": {"min": 0.95, "max": 1.0},
+    "cusum_alarmed": true,
+    "agreeing_methods": ["poisson_z", "bocpd", "cusum"],
+    "bh_q_value": {"max": 0.05}
+  }
+}

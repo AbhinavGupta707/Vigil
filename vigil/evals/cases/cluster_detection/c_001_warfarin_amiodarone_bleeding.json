@@ -1,0 +1,30 @@
+{
+  "case_id": "c_001_warfarin_amiodarone_bleeding",
+  "category": "true_positive",
+  "description": "V-CONT-001 hero cluster #1 — 15 elderly AF patients on warfarin (rxnorm 11289) co-prescribed amiodarone (rxnorm 703). 15 GI-bleed events in a 30-day window vs FAERS prior of ~0.8 expected; CYP2C9/3A4 interaction raises INR. All three methods (Poisson z, BOCPD changepoint, CUSUM) must agree.",
+  "source_bundles": [
+    "vigil/fhir-bundles/patient-cluster-1/"
+  ],
+  "cohort_snapshot": {
+    "n_patients": 15,
+    "stratum": {
+      "drug_combination": ["11289", "703"],
+      "condition_combination": ["49436004"],
+      "age_band": "65-plus",
+      "sex": null,
+      "event_condition": "74474003"
+    },
+    "window_days": 30,
+    "observed_events": 15,
+    "baseline_expected": 0.8,
+    "baseline_source": "faers_prior"
+  },
+  "expected": {
+    "flag": true,
+    "z_score": {"min": 3.0, "max": 100.0},
+    "bocpd_posterior": {"min": 0.95, "max": 1.0},
+    "cusum_alarmed": true,
+    "agreeing_methods": ["poisson_z", "bocpd", "cusum"],
+    "bh_q_value": {"max": 0.05}
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "case_id": "c_021_amlodipine_headache_null",
+  "category": "null",
+  "description": "Amlodipine (rxnorm 17767) monotherapy in 22 hypertensive controls. Headache is a known mild AE but baseline-adjusted observed rate matches expected — pure random fluctuation with z<2.0.",
+  "cohort_snapshot": {
+    "n_patients": 22,
+    "stratum": {
+      "drug_combination": ["17767"],
+      "condition_combination": ["38341003"],
+      "age_band": "40-64",
+      "sex": null,
+      "event_condition": "25064002"
+    },
+    "window_days": 30,
+    "observed_events": 1,
+    "baseline_expected": 1.1,
+    "baseline_source": "faers_prior"
+  },
+  "expected": {
+    "flag": false,
+    "z_score": {"min": -0.5, "max": 1.9},
+    "bocpd_posterior": {"min": 0.0, "max": 0.5},
+    "cusum_alarmed": false,
+    "agreeing_methods": []
+  }
+}
